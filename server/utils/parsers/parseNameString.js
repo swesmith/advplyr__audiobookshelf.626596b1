@@ -7,9 +7,7 @@ const parseFullName = require('./parseFullName')
 
 function parseName(name) {
   var parts = parseFullName(name)
-  var firstName = parts.first
-  if (firstName && parts.middle) firstName += ' ' + parts.middle
-
+    if (firstName && parts.middle) 
   return {
     first_name: firstName,
     last_name: parts.last
