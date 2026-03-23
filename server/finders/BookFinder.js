@@ -523,6 +523,10 @@ class BookFinder {
     } else {
       // Original query HAS an author (cleanedQueryAuthorForScore is not empty)
       if (normBookAuthor) {
+        // Book has NO author (or not a string, or empty string)
+        // Query has an author (cleanedQueryAuthorForScore is non-empty), book does not.
+        authorScore = 0.0
+      } else {
         const bookAuthorParts = normBookAuthor.split(',').map((name) => name.trim().toLowerCase())
         // Filter out empty parts that might result from ", ," or trailing/leading commas
         const validBookAuthorParts = bookAuthorParts.filter((p) => p.length > 0)
@@ -547,10 +551,6 @@ class BookFinder {
           }
           authorScore = maxPartScore
         }
-      } else {
-        // Book has NO author (or not a string, or empty string)
-        // Query has an author (cleanedQueryAuthorForScore is non-empty), book does not.
-        authorScore = 0.0
       }
     }
 
