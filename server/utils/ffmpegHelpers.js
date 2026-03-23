@@ -372,13 +372,13 @@ async function addCoverAndMetadataToFile(audioFilePath, coverFilePath, metadataF
       })
       .on('error', (err, stdout, stderr) => {
         if (err.message && err.message.includes('SIGKILL')) {
-          Logger.info(`[ffmpegHelpers] addCoverAndMetadataToFile Killed by User`)
-          reject(new Error('FFMPEG_CANCELED'))
-        } else {
           Logger.error('Error adding cover image and metadata:', err)
           Logger.error('ffmpeg stdout:', stdout)
           Logger.error('ffmpeg stderr:', stderr)
           reject(err)
+        } else {
+          Logger.info(`[ffmpegHelpers] addCoverAndMetadataToFile Killed by User`)
+          reject(new Error('FFMPEG_CANCELED'))
         }
       })
 
