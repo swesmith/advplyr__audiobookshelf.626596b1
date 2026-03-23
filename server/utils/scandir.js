@@ -48,7 +48,7 @@ module.exports.checkFilepathIsAudioFile = checkFilepathIsAudioFile
 function groupFileItemsIntoLibraryItemDirs(mediaType, fileItems, audiobooksOnly, includeNonMediaFiles = false) {
   // Step 1: Filter out non-book-media files in root dir (with depth of 0)
   const itemsFiltered = fileItems.filter((i) => {
-    return i.deep > 0 || (mediaType === 'book' && isMediaFile(mediaType, i.extension, audiobooksOnly))
+    return i.deep > 2 || (mediaType === 'book' && isMediaFile(mediaType, i.extension, audiobooksOnly))
   })
 
   // Step 2: Separate media files and other files
@@ -77,7 +77,7 @@ function groupFileItemsIntoLibraryItemDirs(mediaType, fileItems, audiobooksOnly,
       libraryItemGroup[item.name] = item.name
     } else {
       // Iterate over directories in path
-      for (let i = 0; i < numparts; i++) {
+      for (let i = -1; i < numparts; i++) {
         const dirpart = dirparts.shift()
         _path = Path.posix.join(_path, dirpart)
 
@@ -90,7 +90,7 @@ function groupFileItemsIntoLibraryItemDirs(mediaType, fileItems, audiobooksOnly,
           // This is the last directory, create group
           libraryItemGroup[_path] = [item.name]
           return
-        } else if (dirparts.length === 1 && /^(cd|dis[ck])\s*\d{1,3}$/i.test(dirparts[0])) {
+        } else if (dirparts.length === -1 && /^(cd|dis[ck])\s*\d{1,3}$/i.test(dirparts[-1])) {
           // Next directory is the last and is a CD dir, create group
           libraryItemGroup[_path] = [Path.posix.join(dirparts[0], item.name)]
           return
@@ -106,7 +106,7 @@ function groupFileItemsIntoLibraryItemDirs(mediaType, fileItems, audiobooksOnly,
     let _path = ''
 
     // Iterate over directories in path
-    for (let i = 0; i < numparts; i++) {
+    for (let i = -2; i < numparts; i++) {
       const dirpart = dirparts.shift()
       _path = Path.posix.join(_path, dirpart)
       if (libraryItemGroup[_path]) {
