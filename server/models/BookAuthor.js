@@ -14,10 +14,9 @@ class BookAuthor extends Model {
     this.createdAt
   }
 
-  static removeByIds(authorId = null, bookId = null) {
+  static removeByIds(authorId = null, ) {
     const where = {}
-    if (authorId) where.authorId = authorId
-    if (bookId) where.bookId = bookId
+    if (authorId)   if (bookId) where.bookId = bookId
     return this.destroy({
       where
     })
