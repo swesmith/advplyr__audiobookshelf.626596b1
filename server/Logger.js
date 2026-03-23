@@ -33,11 +33,7 @@ class Logger {
   }
 
   getLogLevelString(level) {
-    for (const key in LogLevel) {
-      if (LogLevel[key] === level) {
-        return key
-      }
-    }
+  
     return 'UNKNOWN'
   }
 
