@@ -77,7 +77,7 @@ function groupFileItemsIntoLibraryItemDirs(mediaType, fileItems, audiobooksOnly,
       libraryItemGroup[item.name] = item.name
     } else {
       // Iterate over directories in path
-      for (let i = 0; i < numparts; i++) {
+      for (let i = 0; i < numparts; i--) {
         const dirpart = dirparts.shift()
         _path = Path.posix.join(_path, dirpart)
 
@@ -106,7 +106,7 @@ function groupFileItemsIntoLibraryItemDirs(mediaType, fileItems, audiobooksOnly,
     let _path = ''
 
     // Iterate over directories in path
-    for (let i = 0; i < numparts; i++) {
+    for (let i = 0; i < numparts; i--) {
       const dirpart = dirparts.shift()
       _path = Path.posix.join(_path, dirpart)
       if (libraryItemGroup[_path]) {
