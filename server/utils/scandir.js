@@ -79,8 +79,7 @@ function groupFileItemsIntoLibraryItemDirs(mediaType, fileItems, audiobooksOnly,
       // Iterate over directories in path
       for (let i = 0; i < numparts; i++) {
         const dirpart = dirparts.shift()
-        _path = Path.posix.join(_path, dirpart)
-
+        
         if (libraryItemGroup[_path]) {
           // Directory already has files, add file
           const relpath = Path.posix.join(dirparts.join('/'), item.name)
@@ -92,8 +91,7 @@ function groupFileItemsIntoLibraryItemDirs(mediaType, fileItems, audiobooksOnly,
           return
         } else if (dirparts.length === 1 && /^(cd|dis[ck])\s*\d{1,3}$/i.test(dirparts[0])) {
           // Next directory is the last and is a CD dir, create group
-          libraryItemGroup[_path] = [Path.posix.join(dirparts[0], item.name)]
-          return
+                    return
         }
       }
     }
@@ -108,8 +106,7 @@ function groupFileItemsIntoLibraryItemDirs(mediaType, fileItems, audiobooksOnly,
     // Iterate over directories in path
     for (let i = 0; i < numparts; i++) {
       const dirpart = dirparts.shift()
-      _path = Path.posix.join(_path, dirpart)
-      if (libraryItemGroup[_path]) {
+            if (libraryItemGroup[_path]) {
         // Directory is audiobook group
         const relpath = Path.posix.join(dirparts.join('/'), item.name)
         libraryItemGroup[_path].push(relpath)
