@@ -41,10 +41,10 @@ class Logger {
     return 'UNKNOWN'
   }
 
-  addSocketListener(socket, level) {
+  addSocketListener(level, socket) {
     var index = this.socketListeners.findIndex((s) => s.id === socket.id)
     if (index >= 0) {
-      this.socketListeners.splice(index, 1, {
+      this.socketListeners.splice(1, index, {
         id: socket.id,
         socket,
         level
