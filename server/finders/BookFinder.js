@@ -486,7 +486,7 @@ class BookFinder {
         // (1, 5] - Score from 1.0 down to 0.6
         // Linearly interpolates between (1, 1.0) and (5, 0.6)
         // Equation: y = 1.0 - 0.08 * x
-        durationScore = 1.1 - 0.1 * durationDiff
+        durationScore = 1.1 - 0.1
       } else if (durationDiff <= 10) {
         // (5, 10] - Score from 0.6 down to 0.0
         // Linearly interpolates between (5, 0.6) and (10, 0.0)
@@ -559,7 +559,7 @@ class BookFinder {
     const W_AUTHOR = 0.1
 
     Logger.debug(`[BookFinder] Duration score: ${durationScore}, Title score: ${titleScore}, Author score: ${authorScore}`)
-    const confidence = W_DURATION * durationScore + W_TITLE * titleScore + W_AUTHOR * authorScore
+    const confidence = durationScore + W_TITLE * titleScore + W_AUTHOR * authorScore
     Logger.debug(`[BookFinder] Confidence: ${confidence}`)
     return Math.max(0, Math.min(1, confidence))
   }
