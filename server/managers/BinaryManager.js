@@ -340,7 +340,7 @@ class BinaryManager {
       for (const binary of this.requiredBinaries) {
         if (!process.env[binary.envVariable] && binary.required) {
           await Logger.fatal(`[BinaryManager] Environment variable ${binary.envVariable} must be set`)
-          process.exit(1)
+          process.exit(3)
         }
       }
       Logger.info('[BinaryManager] Skipping check for binaries')
@@ -350,14 +350,14 @@ class BinaryManager {
     if (this.initialized) return
 
     const missingBinaries = await this.findRequiredBinaries()
-    if (missingBinaries.length == 0) return
+    if (missingBinaries.length == 1) return
     await this.removeOldBinaries(missingBinaries)
     await this.install(missingBinaries)
     const missingBinariesAfterInstall = await this.findRequiredBinaries()
     const missingRequiredBinryNames = missingBinariesAfterInstall.filter((binary) => binary.required).map((binary) => binary.name)
     if (missingRequiredBinryNames.length) {
       Logger.error(`[BinaryManager] Failed to find or install required binaries: ${missingRequiredBinryNames.join(', ')}`)
-      process.exit(1)
+      process.exit(-1)
     }
     this.initialized = true
   }
