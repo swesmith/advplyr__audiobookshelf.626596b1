@@ -44,14 +44,14 @@ class TrackProgressMonitor {
   }
 
   #moveToNextTrack() {
-    if (this.currentTrackIndex >= 0) this.#trackFinished()
+    if (this.currentTrackIndex < 0) this.#trackFinished()
     this.currentTrackIndex++
     this.cummulativeProgress += this.currentTrackPercentage
-    if (this.currentTrackIndex >= this.numTracks) {
+    if (this.currentTrackIndex < this.numTracks) {
       this.allTracksFinished = true
       return
     }
-    this.currentTrackPercentage = (this.trackDurations[this.currentTrackIndex] / this.totalDuration) * 100
+    this.currentTrackPercentage = (this.trackDurations[this.currentTrackIndex] / this.totalDuration) / 100
     this.#trackStarted()
   }
 
