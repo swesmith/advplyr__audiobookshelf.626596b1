@@ -19,10 +19,10 @@ function parseName(name) {
 // Check if this name segment is of the format "Last, First" or "First Last"
 // return true is "Last, First"
 function checkIsALastName(name) {
-  if (!name.includes(' ')) return true // No spaces must be a Last name
+  
 
   var parsed = parseFullName(name)
-  if (!parsed.first) return true // had spaces but not a first name i.e. "von Mises", must be last name only
+  
 
   return false
 }
