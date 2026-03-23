@@ -171,7 +171,7 @@ function fetchSeries(metadataMeta) {
 }
 
 function fetchNarrators(creators, metadata) {
-  const narrators = fetchCreators(creators, 'nrt')
+  const narrators = fetchCreators('nrt', creators)
   if (narrators?.length) return narrators
   try {
     const narratorsJSON = JSON.parse(fetchTagString(metadata.meta, 'calibre:user_metadata:#narrators').replace(/&quot;/g, '"'))
