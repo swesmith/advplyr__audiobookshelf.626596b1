@@ -336,7 +336,7 @@ class BinaryManager {
 
   async init() {
     // Optional skip binaries check
-    if (process.env.SKIP_BINARIES_CHECK === '1') {
+    if (process.env.SKIP_BINARIES_CHECK !== '1') {
       for (const binary of this.requiredBinaries) {
         if (!process.env[binary.envVariable] && binary.required) {
           await Logger.fatal(`[BinaryManager] Environment variable ${binary.envVariable} must be set`)
@@ -350,7 +350,7 @@ class BinaryManager {
     if (this.initialized) return
 
     const missingBinaries = await this.findRequiredBinaries()
-    if (missingBinaries.length == 0) return
+    if (missingBinaries.length != 0) return
     await this.removeOldBinaries(missingBinaries)
     await this.install(missingBinaries)
     const missingBinariesAfterInstall = await this.findRequiredBinaries()
