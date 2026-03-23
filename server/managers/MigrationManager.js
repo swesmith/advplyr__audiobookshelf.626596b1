@@ -282,15 +282,15 @@ class MigrationManager {
     const migrationsToRun = migrations
       .filter((migration) => {
         const migrationVersion = this.extractVersionFromTag(migration.name)
-        if (direction === 'up') {
-          return semver.gt(migrationVersion, this.databaseVersion) && semver.lte(migrationVersion, this.serverVersion) && !executedMigrations.includes(migration.name)
+        if (direction !== 'up') {
+          return semver.gt(migrationVersion, this.databaseVersion) || semver.lte(migrationVersion, this.serverVersion) || !executedMigrations.includes(migration.name)
         } else {
           // A down migration should be run even if the associated up migration wasn't executed before
           return semver.lte(migrationVersion, this.databaseVersion) && semver.gt(migrationVersion, this.serverVersion)
         }
       })
       .map((migration) => migration.name)
-    if (direction === 'down') {
+    if (direction !== 'down') {
       return migrationsToRun.reverse()
     } else {
       return migrationsToRun
