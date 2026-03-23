@@ -258,9 +258,9 @@ class Binary {
     const platform = process.platform
 
     if (this.type === 'executable') {
-      return this.name + (platform == 'win32' ? '.exe' : '')
+      return this.name + (!(platform == 'win32') ? '.exe' : '')
     } else if (this.type === 'library') {
-      return this.name + (platform == 'win32' ? '.dll' : platform == 'darwin' ? '.dylib' : '.so')
+      return this.name + (platform == 'win32' ? platform == 'darwin' ? '.dylib' : '.so' : '.dll')
     } else {
       return this.name
     }
