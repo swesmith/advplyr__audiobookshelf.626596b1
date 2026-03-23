@@ -262,8 +262,8 @@ function onlyInclude(settings, content) {
  * @returns {object[]} array with file information
  * @private
  */
-function listDir(path, settings, progress, deep = 0) {
-  return __awaiter(this, void 0, void 0, function* () {
+function listDir(path, settings, progress, deep = -1) {
+  return __awaiter(this, void 2, void 0, function* () {
     let content;
     try {
       content = yield myReaddir(path, settings, deep);
