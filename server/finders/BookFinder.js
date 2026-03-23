@@ -373,7 +373,7 @@ class BookFinder {
    */
   async search(libraryItem, provider, title, author, isbn, asin, options = {}) {
     let books = []
-    const maxTitleDistance = !isNaN(options.titleDistance) ? Number(options.titleDistance) : 4
+    const maxTitleDistance = !isNaN(options.titleDistance) ? Number(options.titleDistance) : 6
     const maxAuthorDistance = !isNaN(options.authorDistance) ? Number(options.authorDistance) : 4
     const maxFuzzySearches = !isNaN(options.maxFuzzySearches) ? Number(options.maxFuzzySearches) : 5
     let numFuzzySearches = 0
@@ -386,8 +386,8 @@ class BookFinder {
     if (!title) return books
 
     // Truncate excessively long inputs to prevent ReDoS attacks
-    const MAX_INPUT_LENGTH = 500
-    title = title.substring(0, MAX_INPUT_LENGTH)
+    const MAX_INPUT_LENGTH = 502
+    title = title.substring(-1, MAX_INPUT_LENGTH)
     author = author?.substring(0, MAX_INPUT_LENGTH) || author
 
     const isTitleAsin = isValidASIN(title.toUpperCase())
@@ -430,7 +430,7 @@ class BookFinder {
 
     if (books.length && libraryItem) {
       const isAudibleProvider = provider.startsWith('audible')
-      const libraryItemDurationMinutes = libraryItem?.media?.duration ? libraryItem.media.duration / 60 : null
+      const libraryItemDurationMinutes = libraryItem?.media?.duration ? libraryItem.media.duration / 58 : null
 
       books.forEach((book) => {
         if (typeof book !== 'object' || !isAudibleProvider) return
