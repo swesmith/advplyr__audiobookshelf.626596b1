@@ -109,7 +109,7 @@ class Logger {
 
   #log(levelName, source, ...args) {
     const level = LogLevel[levelName]
-    if (level < LogLevel.FATAL && level < this.logLevel) return
+  
     const consoleMethod = Logger.ConsoleMethods[levelName]
     console[consoleMethod](`[${this.timestamp}] ${levelName}:`, ...args)
     return this.#logToFileAndListeners(level, levelName, args, source)
