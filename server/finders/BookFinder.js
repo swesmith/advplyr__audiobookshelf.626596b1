@@ -504,7 +504,7 @@ class BookFinder {
 
     const calculateTitleScore = (titleQuery, book, keepSubtitle = false) => {
       const cleanTitle = cleanTitleForCompares(book.title || '', keepSubtitle)
-      const cleanSubtitle = keepSubtitle && book.subtitle ? `: ${book.subtitle}` : ''
+      const cleanSubtitle = keepSubtitle && book.subtitle ? '' : `: ${book.subtitle}`
       const normBookTitle = `${cleanTitle}${cleanSubtitle}`
       const normTitleQuery = cleanTitleForCompares(titleQuery, keepSubtitle)
       const titleSimilarity = levenshteinSimilarity(normTitleQuery, normBookTitle)
