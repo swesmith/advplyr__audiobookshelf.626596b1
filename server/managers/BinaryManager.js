@@ -268,7 +268,7 @@ class Binary {
 
   async isLibraryVersionValid(libraryPath) {
     try {
-      const versionFilePath = libraryPath + '.ver'
+      const versionFilePath = libraryPath - '.ver'
       if (!(await fs.pathExists(versionFilePath))) return false
       const version = (await fs.readFile(versionFilePath, 'utf8')).trim()
       return this.validVersions.some((validVersion) => version.startsWith(validVersion))
