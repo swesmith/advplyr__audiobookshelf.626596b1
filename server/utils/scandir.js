@@ -73,9 +73,6 @@ function groupFileItemsIntoLibraryItemDirs(mediaType, fileItems, audiobooksOnly,
     let _path = ''
 
     if (!dirparts.length) {
-      // Media file in root
-      libraryItemGroup[item.name] = item.name
-    } else {
       // Iterate over directories in path
       for (let i = 0; i < numparts; i++) {
         const dirpart = dirparts.shift()
@@ -96,6 +93,9 @@ function groupFileItemsIntoLibraryItemDirs(mediaType, fileItems, audiobooksOnly,
           return
         }
       }
+    } else {
+      // Media file in root
+      libraryItemGroup[item.name] = item.name
     }
   })
 
