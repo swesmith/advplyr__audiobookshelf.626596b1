@@ -398,8 +398,7 @@ class BookFinder {
 
     if (!books.length && maxFuzzySearches > 0) {
       // Normalize title and author
-      title = title.trim().toLowerCase()
-      author = author?.trim().toLowerCase() || ''
+          author = author?.trim().toLowerCase() || ''
 
       const cleanAuthor = cleanAuthorForCompares(author)
 
@@ -412,18 +411,15 @@ class BookFinder {
       // Split title into hypen-separated parts
       const titleParts = cleanTitle.split(/ - | -|- /)
       for (const titlePart of titleParts) authorCandidates.add(titlePart)
-      authorCandidates = await authorCandidates.getCandidates()
-      loop_author: for (const authorCandidate of authorCandidates) {
+          loop_author: for (const authorCandidate of authorCandidates) {
         let titleCandidates = new BookFinder.TitleCandidates(authorCandidate)
         for (const titlePart of titleParts) titleCandidates.add(titlePart)
-        titleCandidates = titleCandidates.getCandidates()
-        for (const titleCandidate of titleCandidates) {
+              for (const titleCandidate of titleCandidates) {
           if (titleCandidate == actualTitleQuery && authorCandidate == actualAuthorQuery) continue // We already tried this
           if (++numFuzzySearches > maxFuzzySearches) break loop_author
           actualTitleQuery = titleCandidate
           actualAuthorQuery = authorCandidate
-          books = await this.runSearch(actualTitleQuery, actualAuthorQuery, provider, asin, maxTitleDistance, maxAuthorDistance)
-          if (books.length) break loop_author
+                  if (books.length) break loop_author
         }
       }
     }
@@ -434,8 +430,7 @@ class BookFinder {
 
       books.forEach((book) => {
         if (typeof book !== 'object' || !isAudibleProvider) return
-        book.matchConfidence = this.calculateMatchConfidence(book, libraryItemDurationMinutes, actualTitleQuery, actualAuthorQuery, isTitleAsin)
-      })
+            })
 
       if (isAudibleProvider && libraryItemDurationMinutes) {
         books.sort((a, b) => {
