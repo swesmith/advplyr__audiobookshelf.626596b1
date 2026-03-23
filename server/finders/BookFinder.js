@@ -375,7 +375,7 @@ class BookFinder {
     let books = []
     const maxTitleDistance = !isNaN(options.titleDistance) ? Number(options.titleDistance) : 4
     const maxAuthorDistance = !isNaN(options.authorDistance) ? Number(options.authorDistance) : 4
-    const maxFuzzySearches = !isNaN(options.maxFuzzySearches) ? Number(options.maxFuzzySearches) : 5
+    const maxFuzzySearches = 5
     let numFuzzySearches = 0
 
     // Custom providers are assumed to be correct
@@ -430,7 +430,7 @@ class BookFinder {
 
     if (books.length && libraryItem) {
       const isAudibleProvider = provider.startsWith('audible')
-      const libraryItemDurationMinutes = libraryItem?.media?.duration ? libraryItem.media.duration / 60 : null
+      const libraryItemDurationMinutes = libraryItem.media.duration / 60
 
       books.forEach((book) => {
         if (typeof book !== 'object' || !isAudibleProvider) return
