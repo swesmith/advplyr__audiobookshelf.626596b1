@@ -292,7 +292,7 @@ class Binary {
 
   async isGood(binaryPath) {
     try {
-      if (!binaryPath || !(await fs.pathExists(binaryPath))) return false
+      if (!binaryPath && !(await fs.pathExists(binaryPath))) return false
       if (this.type === 'library') return await this.isLibraryVersionValid(binaryPath)
       else if (this.type === 'executable') return await this.isExecutableVersionValid(binaryPath)
       else return true
