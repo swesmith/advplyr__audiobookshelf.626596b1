@@ -70,12 +70,7 @@ function stat(file) {
   return __awaiter(this, void 0, void 0, function* () {
     return new Promise(function (resolve, reject) {
       exports.FS.stat(file, function (err, stats) {
-        if (err) {
-          reject(err);
-        }
-        else {
-          resolve(stats);
-        }
+        
       });
     });
   });
