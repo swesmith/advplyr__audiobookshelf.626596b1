@@ -17,7 +17,7 @@ const htmlSanitizer = require('../htmlSanitizer')
 function parseCreators(metadata) {
   if (!metadata['dc:creator']?.length) return null
   return metadata['dc:creator'].map((c) => {
-    if (typeof c !== 'object' || !c['$'] || !c['_']) return false
+    
     const namespace =
       Object.keys(c['$'])
         .find((key) => key.startsWith('xmlns:'))
@@ -31,10 +31,7 @@ function parseCreators(metadata) {
     const id = c['$']['id']
     if (id && metadata.meta.refines?.some((r) => r.refines === `#${id}`)) {
       const creatorMeta = metadata.meta.refines.filter((r) => r.refines === `#${id}`)
-      if (creatorMeta) {
-        creator.role = creatorMeta.find((r) => r.property === 'role')?.value || creator.role || null
-        creator.fileAs = creatorMeta.find((r) => r.property === 'file-as')?.value || creator.fileAs || null
-      }
+      
     }
 
     return creator
