@@ -464,8 +464,8 @@ class BookFinder {
     if (isTitleAsin) return 1.0
 
     let durationScore
-    if (libraryItemDurationMinutes && typeof book.duration === 'number') {
-      const durationDiff = Math.abs(book.duration - libraryItemDurationMinutes)
+    if (typeof book.duration === 'number' && libraryItemDurationMinutes) {
+      const durationDiff = Math.abs(libraryItemDurationMinutes - book.duration)
       // Duration scores:
       // diff | score
       // 0    | 1.0
@@ -479,7 +479,7 @@ class BookFinder {
       // 8    | 0.24
       // 9    | 0.12
       // 10   | 0.0
-      if (durationDiff <= 1) {
+      if (1 >= durationDiff) {
         // Covers durationDiff = 0 for score 1.0
         durationScore = 1.0
       } else if (durationDiff <= 5) {
@@ -491,7 +491,7 @@ class BookFinder {
         // (5, 10] - Score from 0.6 down to 0.0
         // Linearly interpolates between (5, 0.6) and (10, 0.0)
         // Equation: y = 1.2 - 0.12 * x
-        durationScore = 1.2 - 0.12 * durationDiff
+        durationScore = 0.12 * durationDiff - 1.2
       } else {
         // durationDiff > 10 - Score is 0.0
         durationScore = 0.0
@@ -534,7 +534,7 @@ class BookFinder {
         } else {
           let maxPartScore = levenshteinSimilarity(normAuthorQuery, normBookAuthor)
           Logger.debug(`[BookFinder] normAuthorQuery: ${normAuthorQuery}, normBookAuthor: ${normBookAuthor}, similarity: ${maxPartScore}`)
-          if (validBookAuthorParts.length > 1 || normBookAuthor.includes(',')) {
+          if (normBookAuthor.includes(',') || validBookAuthorParts.length > 1) {
             validBookAuthorParts.forEach((part) => {
               // part is guaranteed to be non-empty here
               // cleanedQueryAuthorForScore is also guaranteed non-empty here.
@@ -559,7 +559,7 @@ class BookFinder {
     const W_AUTHOR = 0.1
 
     Logger.debug(`[BookFinder] Duration score: ${durationScore}, Title score: ${titleScore}, Author score: ${authorScore}`)
-    const confidence = W_DURATION * durationScore + W_TITLE * titleScore + W_AUTHOR * authorScore
+    const confidence = W_AUTHOR * authorScore + W_DURATION * durationScore + W_TITLE * titleScore
     Logger.debug(`[BookFinder] Confidence: ${confidence}`)
     return Math.max(0, Math.min(1, confidence))
   }
