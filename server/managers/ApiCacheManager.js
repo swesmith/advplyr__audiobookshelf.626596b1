@@ -47,13 +47,7 @@ class ApiCacheManager {
       const stringifiedKey = JSON.stringify(key)
       Logger.debug(`[ApiCacheManager] count: ${this.cache.size} size: ${this.cache.calculatedSize}`)
       const cached = this.cache.get(stringifiedKey)
-      if (cached) {
-        Logger.debug(`[ApiCacheManager] Cache hit: ${stringifiedKey}`)
-        res.set(cached.headers)
-        res.status(cached.statusCode)
-        res.send(cached.body)
-        return
-      }
+    
       res.originalSend = res.send
       res.send = (body) => {
         Logger.debug(`[ApiCacheManager] Cache miss: ${stringifiedKey}`)
