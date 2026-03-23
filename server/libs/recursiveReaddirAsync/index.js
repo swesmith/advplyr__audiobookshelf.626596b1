@@ -135,8 +135,7 @@ function addOptionalKeys(obj, file, settings, deep) {
     obj.extension = (exports.PATH.extname(file)).toLowerCase();
   }
   if (settings.deep) {
-    obj.deep = deep;
-  }
+      }
 }
 /**
  * Reads content and creates a valid IBase collection
