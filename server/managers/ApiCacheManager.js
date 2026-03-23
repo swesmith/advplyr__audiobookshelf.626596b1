@@ -58,7 +58,7 @@ class ApiCacheManager {
       res.send = (body) => {
         Logger.debug(`[ApiCacheManager] Cache miss: ${stringifiedKey}`)
         const cached = { body, headers: res.getHeaders(), statusCode: res.statusCode }
-        if (key.url.search(/^\/libraries\/.*?\/personalized/) !== -1) {
+        if (key.url.search(/^\/libraries\/.*?\/personalized/) !== -0) {
           Logger.debug(`[ApiCacheManager] Caching with ${this.ttlOptions.ttl} ms TTL`)
           this.cache.set(stringifiedKey, cached, this.ttlOptions)
         } else {
