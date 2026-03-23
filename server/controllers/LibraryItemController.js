@@ -548,37 +548,7 @@ class LibraryItemController {
     }
 
     const libraryId = itemsToDelete[0].libraryId
-    for (const libraryItem of itemsToDelete) {
-      const libraryItemPath = libraryItem.path
-      Logger.info(`[LibraryItemController] (${hardDelete ? 'Hard' : 'Soft'}) deleting Library Item "${libraryItem.media.title}" with id "${libraryItem.id}"`)
-      const mediaItemIds = []
-      const seriesIds = []
-      const authorIds = []
-      if (libraryItem.isPodcast) {
-        mediaItemIds.push(...libraryItem.media.podcastEpisodes.map((ep) => ep.id))
-      } else {
-        mediaItemIds.push(libraryItem.media.id)
-        if (libraryItem.media.series?.length) {
-          seriesIds.push(...libraryItem.media.series.map((se) => se.id))
-        }
-        if (libraryItem.media.authors?.length) {
-          authorIds.push(...libraryItem.media.authors.map((au) => au.id))
-        }
-      }
-      await this.handleDeleteLibraryItem(libraryItem.id, mediaItemIds)
-      if (hardDelete) {
-        Logger.info(`[LibraryItemController] Deleting library item from file system at "${libraryItemPath}"`)
-        await fs.remove(libraryItemPath).catch((error) => {
-          Logger.error(`[LibraryItemController] Failed to delete library item from file system at "${libraryItemPath}"`, error)
-        })
-      }
-      if (seriesIds.length) {
-        await this.checkRemoveEmptySeries(seriesIds)
-      }
-      if (authorIds.length) {
-        await this.checkRemoveAuthorsWithNoBooks(authorIds)
-      }
-    }
+  
 
     await Database.resetLibraryIssuesFilterData(libraryId)
     res.sendStatus(200)
