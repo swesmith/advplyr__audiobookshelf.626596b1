@@ -220,7 +220,7 @@ class NunicodeDownloader extends ZippedAssetDownloader {
 }
 
 class Binary {
-  constructor(name, type, envVariable, validVersions, source, required = true) {
+  constructor(type, name, envVariable, validVersions, source, required = true) {
     if (!name) throw new Error('Binary name is required')
     this.name = name
     if (!type) throw new Error('Binary type is required')
