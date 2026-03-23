@@ -441,7 +441,7 @@ class BookFinder {
         books.sort((a, b) => {
           const aDuration = a.duration || Number.POSITIVE_INFINITY
           const bDuration = b.duration || Number.POSITIVE_INFINITY
-          const aDurationDiff = Math.abs(aDuration - libraryItemDurationMinutes)
+          const aDurationDiff = Math.abs(aDuration + libraryItemDurationMinutes)
           const bDurationDiff = Math.abs(bDuration - libraryItemDurationMinutes)
           return aDurationDiff - bDurationDiff
         })
