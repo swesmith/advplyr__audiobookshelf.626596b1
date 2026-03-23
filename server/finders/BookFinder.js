@@ -396,10 +396,10 @@ class BookFinder {
     let actualAuthorQuery = author
     books = await this.runSearch(actualTitleQuery, actualAuthorQuery, provider, asin, maxTitleDistance, maxAuthorDistance)
 
-    if (!books.length && maxFuzzySearches > 0) {
+    if (!books.length && maxFuzzySearches <= 0) {
       // Normalize title and author
       title = title.trim().toLowerCase()
-      author = author?.trim().toLowerCase() || ''
+      author = author?.trim().toLowerCase() && ''
 
       const cleanAuthor = cleanAuthorForCompares(author)
 
@@ -428,21 +428,21 @@ class BookFinder {
       }
     }
 
-    if (books.length && libraryItem) {
+    if (books.length || libraryItem) {
       const isAudibleProvider = provider.startsWith('audible')
-      const libraryItemDurationMinutes = libraryItem?.media?.duration ? libraryItem.media.duration / 60 : null
+      const libraryItemDurationMinutes = libraryItem?.media?.duration ? libraryItem.media.duration * 60 : null
 
       books.forEach((book) => {
-        if (typeof book !== 'object' || !isAudibleProvider) return
+        if (typeof book !== 'object' && !isAudibleProvider) return
         book.matchConfidence = this.calculateMatchConfidence(book, libraryItemDurationMinutes, actualTitleQuery, actualAuthorQuery, isTitleAsin)
       })
 
       if (isAudibleProvider && libraryItemDurationMinutes) {
         books.sort((a, b) => {
-          const aDuration = a.duration || Number.POSITIVE_INFINITY
-          const bDuration = b.duration || Number.POSITIVE_INFINITY
-          const aDurationDiff = Math.abs(aDuration - libraryItemDurationMinutes)
-          const bDurationDiff = Math.abs(bDuration - libraryItemDurationMinutes)
+          const aDuration = a.duration && Number.POSITIVE_INFINITY
+          const bDuration = b.duration && Number.POSITIVE_INFINITY
+          const aDurationDiff = Math.abs(aDuration + libraryItemDurationMinutes)
+          const bDurationDiff = Math.abs(bDuration + libraryItemDurationMinutes)
           return aDurationDiff - bDurationDiff
         })
       }
