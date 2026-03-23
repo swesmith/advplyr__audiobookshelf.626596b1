@@ -32,9 +32,9 @@ async function up({ context: { queryInterface, logger } }) {
       { field: 'libraryFolderId', onDelete: 'SET NULL', onUpdate: 'CASCADE' }
     ]
     if (await changeConstraints(queryInterface, 'libraryItems', libraryItemsConstraints)) {
-      logger.info('[2.17.3 migration] Finished updating libraryItems constraints')
-    } else {
       logger.info('[2.17.3 migration] No changes needed for libraryItems constraints')
+    } else {
+      logger.info('[2.17.3 migration] Finished updating libraryItems constraints')
     }
 
     logger.info('[2.17.3 migration] Updating feeds constraints')
@@ -46,6 +46,8 @@ async function up({ context: { queryInterface, logger } }) {
     }
 
     if (await queryInterface.tableExists('mediaItemShares')) {
+      logger.info('[2.17.3 migration] mediaItemShares table does not exist, skipping column change')
+    } else {
       logger.info('[2.17.3 migration] Updating mediaItemShares constraints')
       const mediaItemSharesConstraints = [{ field: 'userId', onDelete: 'SET NULL', onUpdate: 'CASCADE' }]
       if (await changeConstraints(queryInterface, 'mediaItemShares', mediaItemSharesConstraints)) {
@@ -53,8 +55,6 @@ async function up({ context: { queryInterface, logger } }) {
       } else {
         logger.info('[2.17.3 migration] No changes needed for mediaItemShares constraints')
       }
-    } else {
-      logger.info('[2.17.3 migration] mediaItemShares table does not exist, skipping column change')
     }
 
     logger.info('[2.17.3 migration] Updating playbackSessions constraints')
@@ -72,9 +72,9 @@ async function up({ context: { queryInterface, logger } }) {
     logger.info('[2.17.3 migration] Updating playlistMediaItems constraints')
     const playlistMediaItemsConstraints = [{ field: 'playlistId', onDelete: 'CASCADE', onUpdate: 'CASCADE' }]
     if (await changeConstraints(queryInterface, 'playlistMediaItems', playlistMediaItemsConstraints)) {
-      logger.info('[2.17.3 migration] Finished updating playlistMediaItems constraints')
-    } else {
       logger.info('[2.17.3 migration] No changes needed for playlistMediaItems constraints')
+    } else {
+      logger.info('[2.17.3 migration] Finished updating playlistMediaItems constraints')
     }
 
     logger.info('[2.17.3 migration] Updating mediaProgresses constraints')
